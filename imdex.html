@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HB Jhesica!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f7dce6;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 75% 15%, rgba(255, 240, 247, 0.9) 0 1.8px, transparent 2.4px),
+      radial-gradient(circle at 42% 68%, rgba(255, 255, 255, 0.8) 0 1.3px, transparent 1.9px),
+      linear-gradient(165deg, #f6d5e1 0%, #ecc0d2 55%, #f4d3e0 100%);
+    background-size: 95px 95px, 130px 130px, 85px 85px, 100% 100%;
+    color: #3d2230;
+    overflow-x: hidden;
+  }
+
+  /* PANTALLA DE ENTRADA (GUARDIA VIP) */
+  #entrada-pantalla {
+    position: fixed;
+    inset: 0;
+    background: #26141f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+    cursor: pointer;
+  }
+  #entrada-pantalla.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .marco-entrada {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 3px #f8dce6;
+    background: #1d1020;
+  }
+  .marco-entrada img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.55s ease, transform 0.65s ease;
+  }
+  #img-entrada-1 {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+  #img-entrada-2 {
+    opacity: 0;
+    transform: scale(1.04);
+    z-index: 3;
+  }
+  #entrada-pantalla.abriendo #img-entrada-1 {
+    opacity: 0;
+  }
+  #entrada-pantalla.abriendo #img-entrada-2 {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .texto-tocar {
+    margin-top: 22px;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(232, 162, 192, 0.25);
+    border: 2px solid #f8dce6;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-align: center;
+    animation: latido 1.7s infinite;
+  }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* CONTENEDOR PRINCIPAL CON ROSA SUAVE Y BRILLOS */
+  .contenedor {
+    max-width: 460px;
+    margin: 0 auto;
+    background-color: #f9e2eb;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.92) 0 1.6px, transparent 2.2px),
+      radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.85) 0 2px, transparent 2.6px),
+      radial-gradient(circle at 35% 42%, rgba(255, 245, 250, 0.9) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 90% 55%, rgba(255, 255, 255, 0.88) 0 1.8px, transparent 2.4px),
+      radial-gradient(circle at 22% 80%, rgba(255, 255, 255, 0.85) 0 1.6px, transparent 2.2px),
+      radial-gradient(circle at 70% 90%, rgba(255, 240, 248, 0.9) 0 1.5px, transparent 2px),
+      linear-gradient(170deg, #fae6ee 0%, #f1c8d9 48%, #f8dfea 80%, #eabbd0 100%);
+    background-size: 72px 72px, 108px 108px, 64px 64px, 92px 92px, 84px 84px, 70px 70px, 100% 100%;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    box-shadow: 0 0 30px rgba(120, 48, 84, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* CAPA DE DISEÑOS DE FONDO (TRAGO Y TRES CHICAS) */
+  .fondo-disenos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-motivo {
+    position: absolute;
+    opacity: 0.24;
+    filter: saturate(0.85) drop-shadow(0 4px 10px rgba(170, 95, 132, 0.16));
+  }
+  .bg-trago-1 {
+    top: 250px;
+    right: -18px;
+    width: 135px;
+    transform: rotate(14deg);
+  }
+  .bg-trago-2 {
+    top: 860px;
+    left: -20px;
+    width: 125px;
+    transform: rotate(-16deg);
+  }
+  .bg-chicas-1 {
+    top: 520px;
+    left: -14px;
+    width: 155px;
+    transform: rotate(-8deg);
+  }
+  .bg-chicas-2 {
+    bottom: 140px;
+    right: -14px;
+    width: 165px;
+    transform: rotate(7deg);
+  }
+
+  /* TODO EL CONTENIDO POR ENCIMA DEL FONDO */
+  .contenedor > *:not(.fondo-disenos) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PORTADA LIMPIA SIN EMOJIS EN LA FOTO */
+  .portada {
+    padding: 36px 20px 16px;
+    text-align: center;
+  }
+  .hb-titulo {
+    font-family: 'Caveat', cursive;
+    font-size: 48px;
+    color: #9e3d6b;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+    margin-bottom: 18px;
+  }
+  .hb-titulo span {
+    color: #c85c8e;
+  }
+  .foto-portada-box {
+    position: relative;
+    width: 235px;
+    height: 255px;
+    margin: 0 auto 15px;
+  }
+  .foto-cumple {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    border: 6px solid #fff;
+    box-shadow: 0 12px 26px rgba(125, 52, 88, 0.2);
+    transform: rotate(-3deg);
+  }
+
+  /* REPRODUCTOR ROSA PASTEL */
+  .reproductor-box {
+    padding: 15px 24px 25px;
+    text-align: center;
+  }
+  .reproductor-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #6b2948;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .reproductor-pill {
+    background: #e39ab9;
+    border: 3px solid #fff;
+    border-radius: 50px;
+    padding: 16px 24px;
+    box-shadow: 0 10px 22px rgba(145, 65, 105, 0.2);
+  }
+  .controles-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    margin-bottom: 12px;
+    padding: 0 10px;
+  }
+  .icono-rep {
+    font-size: 15px;
+    opacity: 0.95;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .btn-play-rosa {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #f7dce8;
+    color: #c75789;
+    font-size: 21px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(110, 40, 75, 0.16);
+  }
+  .barra-progreso {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+  }
+  .barra-relleno {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 4px;
+    transition: width 0.15s linear;
+  }
+  .barra-punto {
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    border: 2px solid #d67ea4;
+    border-radius: 50%;
+    position: absolute;
+    top: -4px;
+    left: 0%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  .mes-nov {
+    font-family: 'Caveat', cursive;
+    font-size: 42px;
+    color: #a64372;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+    margin-top: 20px;
+  }
+
+  /* CALENDARIO */
+  .calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px 6px;
+    max-width: 310px;
+    margin: 12px auto 30px;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid #fff;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(135, 58, 96, 0.14);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #57243c;
+    align-items: center;
+    text-align: center;
+  }
+  .dia-marcado {
+    background: #cf6b99;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ffeaf3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 3px 10px rgba(185, 85, 130, 0.35);
+  }
+
+  /* CONTADOR CON ÓVALOS LIMPIOS */
+  .contador-wrapper {
+    position: relative;
+    max-width: 335px;
+    margin: 10px auto 14px;
+    padding: 20px 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(135, 58, 96, 0.15);
+    text-align: center;
+  }
+  .contador-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+  .contador-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 4px -3px;
+    border: 1.5px dashed #e39ab9;
+    border-radius: 50%;
+    transform: rotate(2deg);
+    pointer-events: none;
+  }
+  .reloj-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .reloj-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .reloj-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: #c25386;
+    line-height: 1.1;
+  }
+  .reloj-lbl {
+    font-size: 9px;
+    color: #8f5672;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .estado-evento {
+    text-align: center;
+    font-size: 12.5px;
+    color: #7c3556;
+    margin-bottom: 26px;
+    font-weight: 700;
+  }
+
+  /* POLAROIDS ROSA SUAVE */
+  .polaroids-zona {
+    padding: 10px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .polaroid-rosa {
+    background: #fff;
+    padding: 12px 12px 26px;
+    width: 248px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(135, 58, 96, 0.16);
+    position: relative;
+  }
+  .polaroid-rosa img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+
+  /* LUGAR DEL EVENTO */
+  .seccion-lugar {
+    padding: 25px 20px;
+    text-align: center;
+  }
+  .titulo-script {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #9e3d6b;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+    margin-bottom: 18px;
+  }
+  .marco-lugar {
+    background: #fff;
+    padding: 14px;
+    border-radius: 45% 55% 50% 50% / 40% 45% 55% 60%;
+    max-width: 330px;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 22px rgba(135, 58, 96, 0.16);
+  }
+  .marco-lugar img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 38% 42% 40% 40% / 35% 38% 42% 45%;
+    display: block;
+  }
+  .texto-lugar {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #6b2948;
+    margin: 12px 0 18px;
+  }
+  .btn-gris {
+    display: inline-block;
+    background: #fff;
+    color: #9e3d6b;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 36px;
+    border-radius: 30px;
+    border: 2px solid #f4c8dc;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    box-shadow: 0 6px 16px rgba(135, 58, 96, 0.15);
+  }
+
+  /* CARRUSEL TIRA DE PELÍCULA */
+  .seccion-story {
+    margin-top: 25px;
+    text-align: center;
+    overflow: hidden;
+    padding: 10px 0;
+  }
+  .my-story-txt {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: #8f3660;
+    text-align: left;
+    padding-left: 25px;
+    transform: rotate(-4deg);
+  }
+  .filmstrip-carrusel {
+    background: #2b1621;
+    padding: 12px 0;
+    border-top: 5px dashed #fff;
+    border-bottom: 5px dashed #fff;
+    transform: rotate(-2deg);
+    margin: 10px -10px 25px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(90, 30, 60, 0.2);
+  }
+  .filmstrip-pista {
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    animation: rodarPelicula 14s linear infinite;
+  }
+  .filmstrip-carrusel:hover .filmstrip-pista,
+  .filmstrip-carrusel:active .filmstrip-pista {
+    animation-play-state: paused;
+  }
+  .filmstrip-pista img {
+    width: 145px;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+  }
+  @keyframes rodarPelicula {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* MENSAJE FINAL Y CONFIRMACIÓN */
+  .mensaje-final {
+    padding: 22px 24px 35px;
+    margin: 0 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #fff;
+    border-radius: 26px;
+    box-shadow: 0 12px 24px rgba(135, 58, 96, 0.16);
+    text-align: center;
+  }
+  .mensaje-final p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #4f2137;
+    margin-bottom: 14px;
+  }
+  .btn-confirmar {
+    display: inline-block;
+    background: #dc86ad;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 35px;
+    border: 2px solid #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    box-shadow: 0 8px 18px rgba(175, 82, 125, 0.28);
+  }
+  .arroba {
+    margin-top: 22px;
+    font-weight: 700;
+    font-size: 17px;
+    color: #7c3556;
+  }
+</style>
+</head>
+<body>
+
+  <audio id="musica" preload="metadata" loop>
+    <source src="Shakira_.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PANTALLA DE ENTRADA CON GUARDIA -->
+  <div id="entrada-pantalla" onclick="iniciarEntrada()" role="button" tabindex="0" aria-label="Entrar a la fiesta">
+    <div class="marco-entrada">
+      <img id="img-entrada-1" data-nombre="entrada_1" data-alt="entrada 1" data-fallback="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Entrada 1">
+      <img id="img-entrada-2" data-nombre="entrada_2" data-alt="entrada 2" data-fallback="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" alt="Entrada 2">
+    </div>
+    <div class="texto-tocar" id="texto-entrada">Toca para entrar a la fiesta</div>
+  </div>
+
+  <!-- INVITACIÓN -->
+  <div class="contenedor">
+    <!-- Diseños de fondo estilo sticker (copa de cóctel y tres chicas) -->
+    <div class="fondo-disenos" aria-hidden="true">
+      <svg class="bg-motivo bg-trago-1" viewBox="0 0 110 110">
+        <path d="M22 24 C22 18 28 16 33 19 L39 23 L82 23 C85 23 86 26 84 28 L57 60 L57 82 L73 85 C75 85 76 88 74 89 L34 89 C32 89 32 86 34 85 L50 82 L50 60 L24 30 Z" fill="#fff"/>
+        <circle cx="32" cy="24" r="13" fill="#ffbe85" stroke="#5b2c43" stroke-width="2.5"/>
+        <polygon points="35,28 78,28 54,57" fill="#f29bc2" stroke="#5b2c43" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="53.5" y1="57" x2="53.5" y2="84" stroke="#5b2c43" stroke-width="2.5"/>
+        <line x1="40" y1="85" x2="67" y2="85" stroke="#5b2c43" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="bg-motivo bg-chicas-1" viewBox="0 0 150 130">
+        <path d="M18 112 L18 35 C18 14 48 14 48 35 L48 22 C48 8 84 8 84 22 L84 34 C84 14 114 14 114 35 L114 112 Z" fill="#fff"/>
+        <circle cx="34" cy="28" r="8" fill="#ebb9a2"/>
+        <path d="M22 28 C22 18 46 18 46 28 L48 42 L20 42 Z" fill="#4a2e26"/>
+        <path d="M23 39 L45 39 L48 58 L20 58 Z" fill="#f39bc4"/>
+        <path d="M22 58 L46 58 L50 74 L18 74 Z" fill="#9c6a4b"/>
+        <line x1="28" y1="74" x2="25" y2="108" stroke="#ebb9a2" stroke-width="5" stroke-linecap="round"/>
+        <line x1="40" y1="74" x2="43" y2="108" stroke="#ebb9a2" stroke-width="5" stroke-linecap="round"/>
+
+        <circle cx="71" cy="24" r="8.5" fill="#f5cbb4"/>
+        <path d="M61 22 C61 13 81 13 81 22 L83 39 L59 39 Z" fill="#f2d494"/>
+        <path d="M59 37 L83 37 L85 58 L57 58 Z" fill="#fff" stroke="#e4b4c9" stroke-width="1.5"/>
+        <path d="M58 58 L84 58 L89 76 L53 76 Z" fill="#f6b3d1"/>
+        <line x1="64" y1="76" x2="62" y2="110" stroke="#f5cbb4" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="78" y1="76" x2="80" y2="110" stroke="#f5cbb4" stroke-width="5.5" stroke-linecap="round"/>
+
+        <circle cx="109" cy="28" r="8" fill="#f7d0bc"/>
+        <path d="M99 28 C99 18 119 18 119 28 L122 46 L96 46 Z" fill="#b8825b"/>
+        <path d="M97 40 L121 40 L124 60 L94 60 Z" fill="#eaa1c3"/>
+        <path d="M96 60 L122 60 L125 75 L93 75 Z" fill="#f39bc4"/>
+        <line x1="103" y1="75" x2="100" y2="108" stroke="#f7d0bc" stroke-width="5" stroke-linecap="round"/>
+        <line x1="115" y1="75" x2="119" y2="108" stroke="#f7d0bc" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="bg-motivo bg-trago-2" viewBox="0 0 110 110">
+        <path d="M22 24 C22 18 28 16 33 19 L39 23 L82 23 C85 23 86 26 84 28 L57 60 L57 82 L73 85 C75 85 76 88 74 89 L34 89 C32 89 32 86 34 85 L50 82 L50 60 L24 30 Z" fill="#fff"/>
+        <circle cx="32" cy="24" r="13" fill="#ffbe85" stroke="#5b2c43" stroke-width="2.5"/>
+        <polygon points="35,28 78,28 54,57" fill="#f29bc2" stroke="#5b2c43" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="53.5" y1="57" x2="53.5" y2="84" stroke="#5b2c43" stroke-width="2.5"/>
+        <line x1="40" y1="85" x2="67" y2="85" stroke="#5b2c43" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="bg-motivo bg-chicas-2" viewBox="0 0 150 130">
+        <path d="M18 112 L18 35 C18 14 48 14 48 35 L48 22 C48 8 84 8 84 22 L84 34 C84 14 114 14 114 35 L114 112 Z" fill="#fff"/>
+        <circle cx="34" cy="28" r="8" fill="#ebb9a2"/>
+        <path d="M22 28 C22 18 46 18 46 28 L48 42 L20 42 Z" fill="#4a2e26"/>
+        <path d="M23 39 L45 39 L48 58 L20 58 Z" fill="#f39bc4"/>
+        <path d="M22 58 L46 58 L50 74 L18 74 Z" fill="#9c6a4b"/>
+        <line x1="28" y1="74" x2="25" y2="108" stroke="#ebb9a2" stroke-width="5" stroke-linecap="round"/>
+        <line x1="40" y1="74" x2="43" y2="108" stroke="#ebb9a2" stroke-width="5" stroke-linecap="round"/>
+
+        <circle cx="71" cy="24" r="8.5" fill="#f5cbb4"/>
+        <path d="M61 22 C61 13 81 13 81 22 L83 39 L59 39 Z" fill="#f2d494"/>
+        <path d="M59 37 L83 37 L85 58 L57 58 Z" fill="#fff" stroke="#e4b4c9" stroke-width="1.5"/>
+        <path d="M58 58 L84 58 L89 76 L53 76 Z" fill="#f6b3d1"/>
+        <line x1="64" y1="76" x2="62" y2="110" stroke="#f5cbb4" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="78" y1="76" x2="80" y2="110" stroke="#f5cbb4" stroke-width="5.5" stroke-linecap="round"/>
+
+        <circle cx="109" cy="28" r="8" fill="#f7d0bc"/>
+        <path d="M99 28 C99 18 119 18 119 28 L122 46 L96 46 Z" fill="#b8825b"/>
+        <path d="M97 40 L121 40 L124 60 L94 60 Z" fill="#eaa1c3"/>
+        <path d="M96 60 L122 60 L125 75 L93 75 Z" fill="#f39bc4"/>
+        <line x1="103" y1="75" x2="100" y2="108" stroke="#f7d0bc" stroke-width="5" stroke-linecap="round"/>
+        <line x1="115" y1="75" x2="119" y2="108" stroke="#f7d0bc" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="portada">
+      <div class="hb-titulo"><span>+</span> Happy Birthday <span>+</span></div>
+      <div class="foto-portada-box">
+        <img data-nombre="portada" data-alt="portada.pnj" data-fallback="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=500&q=80" class="foto-cumple" alt="Jhesica">
+      </div>
+    </div>
+
+    <!-- REPRODUCTOR -->
+    <div class="reproductor-box">
+      <div class="reproductor-titulo">Dale play a mi canción<br>favorita</div>
+      <div class="reproductor-pill">
+        <div class="controles-fila">
+          <span class="icono-rep">*</span>
+          <button type="button" class="icono-rep" onclick="saltarTiempo(-10)" aria-label="Retroceder 10 segundos">|&lt;&lt;</button>
+          <button type="button" class="btn-play-rosa" id="btn-play" onclick="alternarMusica()" aria-label="Reproducir o pausar">&gt;</button>
+          <button type="button" class="icono-rep" onclick="saltarTiempo(10)" aria-label="Adelantar 10 segundos">&gt;&gt;|</button>
+          <span class="icono-rep">*</span>
+        </div>
+        <div class="barra-progreso" id="barra-progreso" onclick="buscarPosicion(event)">
+          <div class="barra-relleno" id="barra-relleno"></div>
+          <div class="barra-punto" id="barra-punto"></div>
+        </div>
+      </div>
+      <div class="mes-nov">November</div>
+    </div>
+
+    <!-- CALENDARIO NOVIEMBRE (30 DÍAS) -->
+    <div class="calendario-grid">
+      <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
+      <div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+      <div class="dia-marcado">29</div><div>30</div>
+    </div>
+
+    <!-- CONTADOR CON ÓVALOS LIMPIOS -->
+    <div class="contador-wrapper">
+      <div class="reloj-grid">
+        <div class="reloj-col"><span class="reloj-num" id="dias">00</span><span class="reloj-lbl">DÍAS</span></div>
+        <div class="reloj-col"><span class="reloj-num" id="horas">00</span><span class="reloj-lbl">HORAS</span></div>
+        <div class="reloj-col"><span class="reloj-num" id="minutos">00</span><span class="reloj-lbl">MINUTOS</span></div>
+        <div class="reloj-col"><span class="reloj-num" id="segundos">00</span><span class="reloj-lbl">SEGUNDOS</span></div>
+      </div>
+    </div>
+    <div class="estado-evento" id="estado-evento"></div>
+
+    <!-- DOS FOTOS EN MARCO ROSA -->
+    <div class="polaroids-zona">
+      <div class="polaroid-rosa" style="align-self: flex-start; margin-left: 15px;">
+        <img data-nombre="foto1" data-fallback="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80" alt="Foto 1">
+      </div>
+      <div class="polaroid-rosa" style="align-self: flex-end; margin-right: 15px;">
+        <img data-nombre="foto2" data-fallback="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80" alt="Foto 2">
+      </div>
+    </div>
+
+    <!-- LUGAR DEL EVENTO -->
+    <div class="seccion-lugar">
+      <div class="titulo-script">Lugar del evento</div>
+      <div class="marco-lugar">
+        <img data-nombre="lugar" data-fallback="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Lugar">
+      </div>
+      <div class="texto-lugar">Brocante Terraza. 3:00 pm</div>
+      <a href="https://maps.app.goo.gl/tf7cwRMHBy5axCUV6" target="_blank" rel="noopener noreferrer" class="btn-gris">Ver Ubicación</a>
+    </div>
+
+    <!-- CARRUSEL TIPO TIRA DE PELÍCULA -->
+    <div class="seccion-story">
+      <div class="my-story-txt">My story</div>
+      <div class="filmstrip-carrusel">
+        <div class="filmstrip-pista">
+          <img data-nombre="foto3" data-fallback="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" alt="Foto 3">
+          <img data-nombre="foto4" data-fallback="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Foto 4">
+          <img data-nombre="foto5" data-fallback="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" alt="Foto 5">
+          <img data-nombre="foto3" data-fallback="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80" alt="Foto 3">
+          <img data-nombre="foto4" data-fallback="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Foto 4">
+          <img data-nombre="foto5" data-fallback="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" alt="Foto 5">
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXTO Y CONFIRMACIÓN WHATSAPP -->
+    <div class="mensaje-final">
+      <p>¡Me haría muy feliz que vinieras a mi fiesta! Tu presencia haría que mi cumpleaños sea aún más especial.</p>
+      <p>Espero poder compartir risas, momentos lindos y celebrar juntos este día.</p>
+
+      <a href="https://wa.me/59175910064?text=Hola%20Jhesica!%20Confirmo%20mi%20asistencia%20a%20tu%20fiesta%20de%20cumplea%C3%B1os%20este%20domingo%2029%20a%20las%203:00%20pm" target="_blank" rel="noopener noreferrer" class="btn-confirmar">CONFIRMA AQUÍ<br>TU ASISTENCIA</a>
+
+      <div class="arroba">@invix.jhesica</div>
+    </div>
+  </div>
+
+<script>
+  // CARGADOR INTELIGENTE DE IMÁGENES
+  document.querySelectorAll('img[data-nombre]').forEach(img => {
+    const base = img.dataset.nombre;
+    const altBase = img.dataset.alt;
+    const candidatos = [
+      `${base}.jpeg`,
+      `${base}.jpg`,
+      `${base}.png`,
+      `${base}.JPEG`,
+      `${base}.JPG`,
+      `${base}.jpg.jpeg`,
+      `${base}.jpg.jpg`
+    ];
+    if (altBase) {
+      candidatos.push(`${altBase}.jpeg`, `${altBase}.jpg`, `${altBase}.png`);
+    }
+
+    let indice = 0;
+    function probarSiguiente() {
+      if (indice < candidatos.length) {
+        img.src = candidatos[indice++];
+      } else {
+        img.onerror = null;
+        img.src = img.dataset.fallback;
+      }
+    }
+    img.onerror = probarSiguiente;
+    probarSiguiente();
+  });
+
+  // SECUENCIA DE ENTRADA (GUARDIA 1 -> GUARDIA 2 -> INVITACIÓN)
+  let entradaIniciada = false;
+  const audio = document.getElementById('musica');
+  const btnPlay = document.getElementById('btn-play');
+  const barraProgreso = document.getElementById('barra-progreso');
+  const barraRelleno = document.getElementById('barra-relleno');
+  const barraPunto = document.getElementById('barra-punto');
+
+  function iniciarEntrada() {
+    if (entradaIniciada) return;
+    entradaIniciada = true;
+
+    const pantalla = document.getElementById('entrada-pantalla');
+    const texto = document.getElementById('texto-entrada');
+
+    pantalla.classList.add('abriendo');
+    texto.textContent = "Bienvenido a la fiesta de Jessi";
+
+    audio.play().catch(() => {
+      sincronizarBotonPlay();
+    });
+
+    setTimeout(() => {
+      pantalla.classList.add('oculto');
+    }, 2800);
+  }
+
+  function sincronizarBotonPlay() {
+    btnPlay.textContent = audio.paused ? '>' : '||';
+  }
+
+  audio.addEventListener('play', sincronizarBotonPlay);
+  audio.addEventListener('pause', sincronizarBotonPlay);
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    const porcentaje = (audio.currentTime / audio.duration) * 100;
+    barraRelleno.style.width = `${porcentaje}%`;
+    barraPunto.style.left = `${porcentaje}%`;
+  });
+
+  function alternarMusica() {
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  }
+
+  function saltarTiempo(segundos) {
+    if (!audio.duration) return;
+    audio.currentTime = Math.min(Math.max(0, audio.currentTime + segundos), audio.duration);
+  }
+
+  function buscarPosicion(evento) {
+    if (!audio.duration) return;
+    const rect = barraProgreso.getBoundingClientRect();
+    const ratio = Math.min(Math.max(0, (evento.clientX - rect.left) / rect.width), 1);
+    audio.currentTime = ratio * audio.duration;
+  }
+
+  // CUENTA REGRESIVA PARA DOMINGO 29 DE NOVIEMBRE 2026 A LAS 3:00 PM (15:00)
+  const fechaEvento = new Date("2026-11-29T15:00:00").getTime();
+  const estadoEvento = document.getElementById("estado-evento");
+
+  function actualizarContador() {
+    const ahora = Date.now();
+    const distancia = fechaEvento - ahora;
+
+    if (distancia > 0) {
+      document.getElementById("dias").innerText = Math.floor(distancia / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+      document.getElementById("horas").innerText = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+      document.getElementById("minutos").innerText = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+      document.getElementById("segundos").innerText = Math.floor((distancia % (1000 * 60)) / 1000).toString().padStart(2, '0');
+      estadoEvento.innerText = "";
+    } else {
+      document.getElementById("dias").innerText = "00";
+      document.getElementById("horas").innerText = "00";
+      document.getElementById("minutos").innerText = "00";
+      document.getElementById("segundos").innerText = "00";
+      estadoEvento.innerText = "Llegó el gran día de celebrar a Jhesica";
+    }
+  }
+
+  actualizarContador();
+  setInterval(actualizarContador, 1000);
+</script>
+</body>
+</html>
